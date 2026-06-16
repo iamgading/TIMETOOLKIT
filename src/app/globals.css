@@ -1,0 +1,99 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ============================================================
+   Theme tokens (channel format: "R G B" for rgb(var() / a))
+   ============================================================ */
+:root {
+  color-scheme: dark;
+  --bg: 15 17 23; /* #0f1117 */
+  --surface: 26 29 39; /* #1a1d27 */
+  --surface-2: 34 38 52; /* #222634 */
+  --surface-3: 43 48 64; /* #2b3040 */
+  --line: 43 48 64; /* #2b3040 */
+  --primary-fg: 199 210 254; /* #c7d2fe */
+  --muted: 148 163 184; /* slate-400 */
+  --text: 226 232 240; /* slate-200 */
+  --scroll: 43 48 64;
+}
+
+html.light {
+  color-scheme: light;
+  --bg: 247 248 250; /* #f7f8fa */
+  --surface: 255 255 255; /* #ffffff */
+  --surface-2: 241 245 249; /* #f1f5f9 */
+  --surface-3: 226 232 240; /* #e2e8f0 */
+  --line: 226 232 240; /* #e2e8f0 */
+  --primary-fg: 79 70 229; /* indigo-600 */
+  --muted: 100 116 139; /* slate-500 */
+  --text: 30 41 59; /* slate-800 */
+  --scroll: 203 213 225;
+}
+
+html {
+  -webkit-tap-highlight-color: transparent;
+}
+
+body {
+  @apply bg-base-800 antialiased;
+  color: rgb(var(--text));
+}
+
+/* Remap the few slate text utilities used for primary/secondary text so the
+   light theme reads correctly. Dark theme keeps Tailwind's defaults. */
+html.light .text-slate-100 {
+  color: #0f172a;
+}
+html.light .text-slate-200 {
+  color: #1e293b;
+}
+html.light .text-slate-300 {
+  color: #334155;
+}
+html.light .text-slate-400 {
+  color: #475569;
+}
+
+/* Thin scrollbars */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: rgb(var(--scroll)) transparent;
+}
+*::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+*::-webkit-scrollbar-thumb {
+  background: rgb(var(--scroll));
+  border-radius: 8px;
+}
+
+/* Reusable surface tokens (auto-adapt via CSS vars) */
+@layer components {
+  .surface {
+    @apply bg-base-700 border border-line rounded-card;
+  }
+  .surface-inset {
+    @apply bg-base-600 border border-line rounded-btn;
+  }
+  .muted {
+    color: rgb(var(--muted));
+  }
+  .num {
+    @apply font-mono tabular-nums;
+  }
+}
+
+/* Markdown-ish journal body rendering */
+.prose-journal h1 { @apply text-xl font-semibold mt-4 mb-2; }
+.prose-journal h2 { @apply text-lg font-semibold mt-3 mb-2; }
+.prose-journal h3 { @apply text-base font-semibold mt-3 mb-1; }
+.prose-journal p { @apply mb-2 leading-relaxed; }
+.prose-journal ul { @apply list-disc pl-5 mb-2; }
+.prose-journal ol { @apply list-decimal pl-5 mb-2; }
+.prose-journal strong { @apply font-semibold; }
+.prose-journal code {
+  @apply font-mono text-sm px-1 rounded;
+  background: rgb(var(--surface-2));
+}
