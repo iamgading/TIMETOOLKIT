@@ -1,23 +1,12 @@
 "use client";
 
-import { useEffect, useState } from "react";
-import { getSupabaseBrowser } from "@/lib/supabase/client";
+import { useUserId } from "@/components/layout/UserProvider";
 
+/**
+ * Returns the authenticated user id, seeded from the server layout via context.
+ * Instant (no network round-trip), so pages can start fetching on mount.
+ */
 export function useUser() {
-  const [userId, setUserId] = useState<string | null>(null);
-  const [loading, setLoading] = useState(true);
-
-  useEffect(() => {
-    const supabase = getSupabaseBrowser();
-    supabase.auth.getUser().then(({ data }) => {
-      setUserId(data.user?.id ?? null);
-      setLoading(false);
-    });
-    const { data: sub } = supabase.auth.onAuthStateChange((_e, session) => {
-      setUserId(session?.user?.id ?? null);
-    });
-    return () => sub.subscription.unsubscribe();
-  }, []);
-
-  return { userId, loading };
+  const userId = useUserId();
+  return { userId, loading: userId === null };
 }

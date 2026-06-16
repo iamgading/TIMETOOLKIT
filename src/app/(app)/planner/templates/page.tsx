@@ -131,7 +131,7 @@ export default function TemplatesPage() {
       />
 
       <Card className="mb-5">
-        <form onSubmit={createFromDefault} className="flex gap-2">
+        <form onSubmit={createFromDefault} className="flex flex-col sm:flex-row gap-2">
           <Input
             placeholder="Nama template (mis. Weekday, Exam Day)"
             value={name}
@@ -158,34 +158,32 @@ export default function TemplatesPage() {
         <div className="flex flex-col gap-3">
           {templates.map((tpl) => (
             <Card key={tpl.id}>
-              <div className="flex items-start justify-between gap-3 mb-2">
-                <div className="flex items-center gap-2">
-                  <h3 className="font-semibold">{tpl.name}</h3>
-                  {tpl.is_default && <Badge tone="primary">Default</Badge>}
-                </div>
-                <div className="flex items-center gap-1">
-                  <Button size="sm" onClick={() => apply(tpl)}>
-                    <CalendarPlus size={14} /> Terapkan
-                  </Button>
-                  <Button
-                    size="sm"
-                    variant="ghost"
-                    onClick={() => setDefault(tpl)}
-                    aria-label="Set default"
-                  >
-                    <Star size={15} className={tpl.is_default ? "text-warning" : ""} />
-                  </Button>
-                  <Button
-                    size="sm"
-                    variant="ghost"
-                    onClick={() => remove(tpl)}
-                    aria-label="Hapus"
-                  >
-                    <Trash2 size={15} />
-                  </Button>
-                </div>
+              <div className="flex items-center gap-2 mb-1">
+                <h3 className="font-semibold truncate">{tpl.name}</h3>
+                {tpl.is_default && <Badge tone="primary">Default</Badge>}
               </div>
-              <p className="text-xs muted num">{tpl.blocks.length} blok</p>
+              <p className="text-xs muted num mb-3">{tpl.blocks.length} blok</p>
+              <div className="flex items-center gap-2">
+                <Button size="sm" onClick={() => apply(tpl)} className="flex-1 sm:flex-none">
+                  <CalendarPlus size={14} /> Terapkan
+                </Button>
+                <Button
+                  size="sm"
+                  variant="secondary"
+                  onClick={() => setDefault(tpl)}
+                  aria-label="Set default"
+                >
+                  <Star size={15} className={tpl.is_default ? "text-warning" : ""} />
+                </Button>
+                <Button
+                  size="sm"
+                  variant="secondary"
+                  onClick={() => remove(tpl)}
+                  aria-label="Hapus"
+                >
+                  <Trash2 size={15} />
+                </Button>
+              </div>
             </Card>
           ))}
         </div>

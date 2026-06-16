@@ -35,6 +35,63 @@ html {
   -webkit-tap-highlight-color: transparent;
 }
 
+/* Prevent any accidental horizontal scroll on mobile without breaking
+   position: sticky (overflow: clip does not create a scroll container). */
+html,
+body {
+  overflow-x: clip;
+  max-width: 100%;
+}
+
+/* Smooth, native-feeling momentum scroll */
+body {
+  -webkit-overflow-scrolling: touch;
+}
+
+/* Keep native date/time picker text legible in both themes */
+input[type="date"],
+input[type="time"] {
+  color-scheme: dark;
+}
+html.light input[type="date"],
+html.light input[type="time"] {
+  color-scheme: light;
+}
+
+/* Lightweight animations (no plugin needed) */
+@keyframes sheet-up {
+  from {
+    transform: translateY(100%);
+  }
+  to {
+    transform: translateY(0);
+  }
+}
+.animate-sheet {
+  animation: sheet-up 0.2s ease-out;
+}
+
+@keyframes toast-in {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+.animate-toast {
+  animation: toast-in 0.18s ease-out;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-sheet,
+  .animate-toast {
+    animation: none;
+  }
+}
+
 body {
   @apply bg-base-800 antialiased;
   color: rgb(var(--text));

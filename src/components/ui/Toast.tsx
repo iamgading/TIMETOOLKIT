@@ -68,7 +68,7 @@ export function ToastProvider({ children }: { children: React.ReactNode }) {
           return (
             <div
               key={t.id}
-              className="surface flex items-start gap-2 px-3 py-2.5 shadow-lg animate-in fade-in slide-in-from-bottom-2"
+              className="surface flex items-start gap-2 px-3 py-2.5 shadow-lg animate-toast"
             >
               <Icon size={18} className={cn("mt-0.5 shrink-0", COLORS[t.kind])} />
               <span className="text-sm pr-2">{t.message}</span>

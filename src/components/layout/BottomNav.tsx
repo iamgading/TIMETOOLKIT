@@ -26,7 +26,7 @@ export function BottomNav() {
 
   return (
     <>
-      <nav className="md:hidden fixed bottom-0 inset-x-0 z-40 bg-base-700/95 backdrop-blur border-t border-line">
+      <nav className="md:hidden fixed bottom-0 inset-x-0 z-40 bg-base-700/95 backdrop-blur border-t border-line pb-[env(safe-area-inset-bottom)]">
         <div className="grid grid-cols-5">
           {primary.map((item) => {
             const active = pathname === item.href || pathname.startsWith(item.href + "/");
@@ -36,11 +36,14 @@ export function BottomNav() {
                 key={item.href}
                 href={item.href}
                 className={cn(
-                  "flex flex-col items-center justify-center gap-0.5 h-16 text-[11px]",
+                  "relative flex flex-col items-center justify-center gap-1 h-16 text-[11px] active:bg-base-600 transition-colors",
                   active ? "text-primary-fg" : "text-slate-500"
                 )}
               >
-                <Icon size={20} />
+                {active && (
+                  <span className="absolute top-0 h-0.5 w-8 rounded-full bg-primary" />
+                )}
+                <Icon size={22} />
                 {item.label}
               </Link>
             );
@@ -48,11 +51,14 @@ export function BottomNav() {
           <button
             onClick={() => setOpen(true)}
             className={cn(
-              "flex flex-col items-center justify-center gap-0.5 h-16 text-[11px]",
+              "relative flex flex-col items-center justify-center gap-1 h-16 text-[11px] active:bg-base-600 transition-colors",
               moreActive ? "text-primary-fg" : "text-slate-500"
             )}
           >
-            <MoreHorizontal size={20} />
+            {moreActive && (
+              <span className="absolute top-0 h-0.5 w-8 rounded-full bg-primary" />
+            )}
+            <MoreHorizontal size={22} />
             More
           </button>
         </div>
@@ -64,7 +70,7 @@ export function BottomNav() {
           onClick={() => setOpen(false)}
         >
           <div
-            className="absolute bottom-0 inset-x-0 bg-base-700 border-t border-line rounded-t-2xl p-4 pb-6"
+            className="absolute bottom-0 inset-x-0 bg-base-700 border-t border-line rounded-t-2xl p-4 pb-[calc(1.5rem+env(safe-area-inset-bottom))] animate-sheet"
             onClick={(e) => e.stopPropagation()}
           >
             <div className="flex items-center justify-between mb-3">

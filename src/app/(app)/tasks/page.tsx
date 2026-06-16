@@ -113,46 +113,50 @@ export default function TasksPage() {
 
       {/* Add form */}
       <Card className="mb-4">
-        <form onSubmit={addTask} className="flex flex-col sm:flex-row gap-2">
+        <form onSubmit={addTask} className="flex flex-col gap-2">
           <Input
             placeholder="Tugas baru…"
             value={text}
             onChange={(e) => setText(e.target.value)}
-            className="flex-1"
           />
-          <select
-            value={quadrant}
-            onChange={(e) => setQuadrant(e.target.value as Quadrant)}
-            className="h-10 rounded-btn bg-base-600 border border-line px-3 text-sm"
-          >
-            {QUADRANTS.map((q) => (
-              <option key={q.key} value={q.key}>
-                {q.emoji} {q.title}
-              </option>
-            ))}
-          </select>
-          <Input
-            type="date"
-            value={due}
-            onChange={(e) => setDue(e.target.value)}
-            className="sm:w-40"
-            aria-label="Due date"
-          />
-          <Button type="submit" className="shrink-0">
-            <Plus size={16} /> Add
-          </Button>
+          <div className="flex gap-2">
+            <select
+              value={quadrant}
+              onChange={(e) => setQuadrant(e.target.value as Quadrant)}
+              className="h-10 min-w-0 flex-1 rounded-btn bg-base-600 border border-line px-2 text-sm"
+            >
+              {QUADRANTS.map((q) => (
+                <option key={q.key} value={q.key}>
+                  {q.emoji} {q.title}
+                </option>
+              ))}
+            </select>
+            <Input
+              type="date"
+              value={due}
+              onChange={(e) => setDue(e.target.value)}
+              className="w-[8.5rem] shrink-0"
+              aria-label="Due date"
+            />
+            <Button type="submit" className="shrink-0 px-3" aria-label="Tambah tugas">
+              <Plus size={16} />
+              <span className="hidden sm:inline">Add</span>
+            </Button>
+          </div>
         </form>
       </Card>
 
       {/* Filter */}
-      <div className="flex gap-1 mb-4">
+      <div className="flex gap-1.5 mb-4">
         {FILTERS.map((f) => (
           <button
             key={f}
             onClick={() => setFilter(f)}
             className={cn(
-              "rounded-pill px-3 h-8 text-xs capitalize transition-colors",
-              filter === f ? "bg-primary text-white" : "text-slate-400 hover:text-slate-200"
+              "rounded-pill px-4 h-9 text-xs capitalize transition-colors border",
+              filter === f
+                ? "bg-primary text-white border-primary"
+                : "border-line text-slate-400 hover:text-slate-200"
             )}
           >
             {f}
